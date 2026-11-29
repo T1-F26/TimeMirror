@@ -3,14 +3,36 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Loaded="UserControl_Loaded">
 
-    <!-- View Permissions (#106) - Vincent
-         DataContext: PermissionsViewModel (#105)
-         Binds to: Permissions, IsBusy, ErrorMessage
-         Shows each permission and whether it is granted,
-         or an empty-state message when there are none. -->
+    <!-- View Permissions (#106) + Modify Permissions (#116) - Vincent
+         DataContext: PermissionsViewModel (#105, edit commands in #115)
+         Binds to: Permissions, IsBusy, ErrorMessage,
+                   IsEditing, HasUnsavedChanged,
+                   EditPermissionsCommand, SavePermissionsCommand, CancelEditCommand
+         View mode: permissions are read-only, Edit button shown.
+         Edit mode: checkboxes enabled, Save/Cancel shown. -->
 
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+
+        <!-- Shown only in view mode (IsEditing = false) -->
+        <Style x:Key="ViewModeOnly" TargetType="Button">
+            <Setter Property="Visibility" Value="Visible"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsEditing}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Shown only in edit mode (IsEditing = true) -->
+        <Style x:Key="EditModeOnly" TargetType="Button">
+            <Setter Property="Visibility" Value="Collapsed"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsEditing}" Value="True">
+                    <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
     </UserControl.Resources>
 
     <StackPanel MaxWidth="500" HorizontalAlignment="Left">
@@ -36,8 +58,17 @@
                     <StackPanel Orientation="Horizontal" Margin="0,4">
                         <TextBlock Text="{Binding PermissionType}"
                                    FontWeight="SemiBold"
-                                   Width="200"/>
-                        <TextBlock>
+                                   Width="200"
+                                   VerticalAlignment="Center"/>
+
+                        <!-- Grant / revoke: only editable in edit mode -->
+                        <CheckBox IsChecked="{Binding IsGranted, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                  IsEnabled="{Binding DataContext.IsEditing,
+                                              RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                  VerticalAlignment="Center"
+                                  Margin="0,0,10,0"/>
+
+                        <TextBlock VerticalAlignment="Center">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
                                     <Setter Property="Text" Value="Not granted"/>
@@ -71,6 +102,32 @@
                 </Style>
             </TextBlock.Style>
         </TextBlock>
+
+        <!-- Unsaved changes hint -->
+        <TextBlock Text="You have unsaved changes."
+                   Foreground="#B9770E"
+                   Margin="0,10,0,0"
+                   Visibility="{Binding HasUnsavedChanged, Converter={StaticResource BoolToVisibility}}"/>
+
+        <!-- Edit / Save / Cancel -->
+        <StackPanel Orientation="Horizontal" Margin="0,15,0,0">
+            <Button Content="Edit"
+                    Width="80"
+                    Margin="0,0,10,0"
+                    Command="{Binding EditPermissionsCommand}"
+                    Style="{StaticResource ViewModeOnly}"/>
+
+            <Button Content="Save"
+                    Width="80"
+                    Margin="0,0,10,0"
+                    Command="{Binding SavePermissionsCommand}"
+                    Style="{StaticResource EditModeOnly}"/>
+
+            <Button Content="Cancel"
+                    Width="80"
+                    Command="{Binding CancelEditCommand}"
+                    Style="{StaticResource EditModeOnly}"/>
+        </StackPanel>
 
         <!-- Error -->
         <TextBlock Text="{Binding ErrorMessage}"
