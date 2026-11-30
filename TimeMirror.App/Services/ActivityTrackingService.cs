@@ -6,6 +6,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using TimeMirror.Core.Enums;
 using TimeMirror.Core.Interfaces.Repositories;
 using TimeMirror.Core.Interfaces.Services;
 using TimeMirror.Core.Models;
@@ -16,6 +17,8 @@ namespace TimeMirror.App.Services;
 public sealed class ActivityTrackingService : IActivityTrackingService, IAsyncDisposable
 {
     private readonly IActivityTrackingRepository _repository;
+    private readonly IPermissionService _permissionService;
+
     private readonly TimeSpan _checkInterval = TimeSpan.FromSeconds(2);
     private readonly SemaphoreSlim _stateLock = new(1, 1);
 
@@ -26,21 +29,37 @@ public sealed class ActivityTrackingService : IActivityTrackingService, IAsyncDi
 
     public bool IsTracking => _trackingTask is { IsCompleted: false };
 
-    public ActivityTrackingService(IActivityTrackingRepository repository)
+    public ActivityTrackingService(
+        IActivityTrackingRepository repository,
+        IPermissionService permissionService)
     {
         _repository = repository ??
             throw new ArgumentNullException(nameof(repository));
+
+        _permissionService = permissionService ??
+            throw new ArgumentNullException(nameof(permissionService));
     }
 
     public async Task StartTrackingAsync(int userId)
     {
-        if (userId <= 0)
-            throw new ArgumentOutOfRangeException(nameof(userId));
+        ValidateUser(userId);
 
         await _stateLock.WaitAsync();
 
         try
         {
+            // Make sure tracking permission has been granted.
+            bool isGranted = await _permissionService
+                .IsPermissionGrantedAsync(
+                    userId,
+                    PermissionType.ActivityTracking);
+
+            if (!isGranted)
+            {
+                throw new UnauthorizedAccessException(
+                    "Activity tracking permission has not been granted.");
+            }
+
             if (IsTracking)
                 return;
 
@@ -50,6 +69,35 @@ public sealed class ActivityTrackingService : IActivityTrackingService, IAsyncDi
             _cancel = new CancellationTokenSource();
 
             _trackingTask = TrackDesktopAsync(_cancel.Token);
+        }
+        finally
+        {
+            _stateLock.Release();
+        }
+    }
+
+    // Stops tracking if the user's saved permission has been revoked.
+    public async Task EnforcePermissionAsync(int userId)
+    {
+        ValidateUser(userId);
+
+        await _stateLock.WaitAsync();
+
+        try
+        {
+            bool isGranted = await _permissionService
+                .IsPermissionGrantedAsync(
+                    userId,
+                    PermissionType.ActivityTracking);
+
+            if (!isGranted && IsTracking && _userId == userId)
+            {
+                _cancel?.Cancel();
+
+                // Wait for the current activity record to be finalized.
+                if (_trackingTask != null)
+                    await _trackingTask;
+            }
         }
         finally
         {
