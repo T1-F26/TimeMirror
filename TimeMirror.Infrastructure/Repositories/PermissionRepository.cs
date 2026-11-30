@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
@@ -60,6 +62,29 @@ public class PermissionRepository : IPermissionRepository
             return;
 
         existingPermission.IsGranted = permission.IsGranted;
+
+        await context.SaveChangesAsync();
+    }
+
+    // Grant or revoke a permission (#112)
+    public async Task UpdatePermissionAsync(
+        int userId, PermissionType type, bool isGranted)
+    {
+        await using var context =
+            await _factory.CreateDbContextAsync();
+
+        var permission = await context.UserPermissions
+            .FirstOrDefaultAsync(p =>
+                p.UserID == userId &&
+                p.PermissionType == type);
+
+        if (permission == null)
+        {
+            throw new InvalidOperationException(
+                "Permission was not found.");
+        }
+
+        permission.IsGranted = isGranted;
 
         await context.SaveChangesAsync();
     }

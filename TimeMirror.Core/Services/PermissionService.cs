@@ -1,7 +1,9 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using TimeMirror.Core.Enums;
 using TimeMirror.Core.Interfaces.Repositories;
 using TimeMirror.Core.Interfaces.Services;
 using TimeMirror.Core.Models;
@@ -51,6 +53,39 @@ namespace TimeMirror.Core.Services
             return permissions
                 .OrderBy(p => p.PermissionType)
                 .ToList();
+        }
+
+        // Issue #113 - Implement modification service
+        // Grants or revokes a user's permission.
+        public async Task UpdatePermissionAsync(
+            int userId, PermissionType type, bool isGranted)
+        {
+            if (userId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(userId),
+                    "User ID must be greater than zero.");
+            }
+
+            await _repository.UpdatePermissionAsync(
+                userId, type, isGranted);
+        }
+
+        // Checks whether a user has granted a permission.
+        public async Task<bool> IsPermissionGrantedAsync(
+            int userId, PermissionType type)
+        {
+            if (userId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(userId),
+                    "User ID must be greater than zero.");
+            }
+
+            var permission =
+                await _repository.GetByTypeAsync(userId, type);
+
+            return permission != null && permission.IsGranted;
         }
     }
 }

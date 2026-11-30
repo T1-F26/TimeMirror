@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using TimeMirror.Core.Enums;
 using TimeMirror.Core.Models;
@@ -13,4 +14,7 @@ public interface IPermissionRepository
         int userId, PermissionType permissionType);
 
     Task UpdateAsync(UserPermission permission);
+
+    Task UpdatePermissionAsync(
+        int userId, PermissionType type, bool isGranted);
 }
