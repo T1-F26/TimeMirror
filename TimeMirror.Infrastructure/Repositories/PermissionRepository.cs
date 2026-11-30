@@ -63,4 +63,33 @@ public class PermissionRepository : IPermissionRepository
 
         await context.SaveChangesAsync();
     }
+    // #112 - Grant or revoke a permission for a user and save it.
+    // Creates the record if the user doesn't have one yet.
+    public async Task UpdatePermissionAsync(
+        int userId, PermissionType permissionType, bool isGranted)
+    {
+        await using var context =
+            await _factory.CreateDbContextAsync();
+
+        var existingPermission = await context.UserPermissions
+            .FirstOrDefaultAsync(p =>
+                p.UserID == userId &&
+                p.PermissionType == permissionType);
+
+        if (existingPermission == null)
+        {
+            context.UserPermissions.Add(new UserPermission
+            {
+                UserID = userId,
+                PermissionType = permissionType,
+                IsGranted = isGranted
+            });
+        }
+        else
+        {
+            existingPermission.IsGranted = isGranted;
+        }
+
+        await context.SaveChangesAsync();
+    }
 }
