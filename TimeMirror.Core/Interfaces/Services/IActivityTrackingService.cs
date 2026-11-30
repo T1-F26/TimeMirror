@@ -15,6 +15,9 @@ public interface IActivityTrackingService
 
     Task StopTrackingAsync();
 
+    // Checks and enforces the user's tracking permission.
+    Task EnforcePermissionAsync(int userId);
+
     Task<List<ActivityRecord>> GetActivitiesAsync(int userId);
 
     Task<List<ActivityRecord>> GetActivitiesByDateAsync(
