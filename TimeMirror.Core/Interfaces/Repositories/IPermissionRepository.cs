@@ -13,4 +13,7 @@ public interface IPermissionRepository
         int userId, PermissionType permissionType);
 
     Task UpdateAsync(UserPermission permission);
+
+    // #112 - Grant or revoke a permission for a user and save it
+    Task UpdatePermissionAsync(int userId, PermissionType permissionType, bool isGranted);
 }
