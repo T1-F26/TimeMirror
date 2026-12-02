@@ -17,5 +17,12 @@ namespace TimeMirror.Core.Models
 
         // Issue #17 - Vincent: true once the user marks the task as done.
         public bool IsCompleted { get; set; }
+
+        // US #119 - Planned vs Actual Time
+        public int? PlannedMinutes { get; set; }
+        public int? ActualMinutes { get; set; }
+        public string? CompletionNotes { get; set; }
+
+        public List<TaskSession> Sessions { get; set; } = new();
     }
 }

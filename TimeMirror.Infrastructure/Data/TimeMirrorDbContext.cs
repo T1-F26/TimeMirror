@@ -1,6 +1,7 @@
 ﻿
 using Microsoft.EntityFrameworkCore;
 using TimeMirror.Core.Models;
+using TimeMirror.Infrastructure.Configurations;
 
 namespace TimeMirror.Infrastructure.Data;
 
@@ -17,7 +18,7 @@ public class TimeMirrorDbContext : DbContext
     public DbSet<TaskItem> Tasks => Set<TaskItem>();
     public DbSet<ActivityRecord> ActivityRecords => Set<ActivityRecord>();
     public DbSet<UserPermission> UserPermissions { get; set; }
-
+    public DbSet<TaskSession> TaskSessions => Set<TaskSession>();
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // USER: Primary key
@@ -46,10 +47,9 @@ public class TimeMirrorDbContext : DbContext
         });
 
         // TASK: Primary key
-        modelBuilder.Entity<TaskItem>(entity =>
-        {
-            entity.HasKey(t => t.TaskID);
-        });
+        // TASK AND TASK SESSION CONFIGURATIONS
+        modelBuilder.ApplyConfiguration(new TaskConfiguration());
+        modelBuilder.ApplyConfiguration(new TaskSessionConfiguration());
 
         // ACTIVITY RECORD: Primary key and relationship
         modelBuilder.Entity<ActivityRecord>(entity =>
