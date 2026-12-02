@@ -37,6 +37,9 @@ namespace TimeMirror.Infrastructure.Migrations
                     b.Property<DateTime?>("EndTime")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("SessionID")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("StartTime")
                         .HasColumnType("datetime2");
 
@@ -44,6 +47,8 @@ namespace TimeMirror.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("ActivityID");
+
+                    b.HasIndex("SessionID");
 
                     b.HasIndex("UserID");
 
@@ -81,8 +86,15 @@ namespace TimeMirror.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TaskID"));
 
+                    b.Property<int?>("ActualMinutes")
+                        .HasColumnType("int");
+
                     b.Property<int>("AgendaID")
                         .HasColumnType("int");
+
+                    b.Property<string>("CompletionNotes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -94,6 +106,9 @@ namespace TimeMirror.Infrastructure.Migrations
                     b.Property<bool>("IsCompleted")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("PlannedMinutes")
+                        .HasColumnType("int");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -103,6 +118,33 @@ namespace TimeMirror.Infrastructure.Migrations
                     b.HasIndex("AgendaID");
 
                     b.ToTable("Tasks");
+                });
+
+            modelBuilder.Entity("TimeMirror.Core.Models.TaskSession", b =>
+                {
+                    b.Property<int>("SessionID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SessionID"));
+
+                    b.Property<DateTime?>("EndTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("StartTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("TaskID")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("TotalMinutes")
+                        .HasColumnType("int");
+
+                    b.HasKey("SessionID");
+
+                    b.HasIndex("TaskID");
+
+                    b.ToTable("TaskSessions");
                 });
 
             modelBuilder.Entity("TimeMirror.Core.Models.User", b =>
@@ -160,11 +202,17 @@ namespace TimeMirror.Infrastructure.Migrations
 
             modelBuilder.Entity("TimeMirror.Core.Models.ActivityRecord", b =>
                 {
+                    b.HasOne("TimeMirror.Core.Models.TaskSession", "Session")
+                        .WithMany("Activities")
+                        .HasForeignKey("SessionID");
+
                     b.HasOne("TimeMirror.Core.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Session");
                 });
 
             modelBuilder.Entity("TimeMirror.Core.Models.Agenda", b =>
@@ -185,6 +233,17 @@ namespace TimeMirror.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("TimeMirror.Core.Models.TaskSession", b =>
+                {
+                    b.HasOne("TimeMirror.Core.Models.TaskItem", "Task")
+                        .WithMany("Sessions")
+                        .HasForeignKey("TaskID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Task");
+                });
+
             modelBuilder.Entity("TimeMirror.Core.Models.UserPermission", b =>
                 {
                     b.HasOne("TimeMirror.Core.Models.User", null)
@@ -197,6 +256,16 @@ namespace TimeMirror.Infrastructure.Migrations
             modelBuilder.Entity("TimeMirror.Core.Models.Agenda", b =>
                 {
                     b.Navigation("Tasks");
+                });
+
+            modelBuilder.Entity("TimeMirror.Core.Models.TaskItem", b =>
+                {
+                    b.Navigation("Sessions");
+                });
+
+            modelBuilder.Entity("TimeMirror.Core.Models.TaskSession", b =>
+                {
+                    b.Navigation("Activities");
                 });
 
             modelBuilder.Entity("TimeMirror.Core.Models.User", b =>

@@ -10,5 +10,9 @@ namespace TimeMirror.Core.Models
         public string ApplicationName { get; set; } = "";
         public DateTime StartTime { get; set; }
         public DateTime? EndTime { get; set; }
+
+        public TaskSession? Session { get; set; }
+        public int? SessionID { get; set; }
+
     }
 }
