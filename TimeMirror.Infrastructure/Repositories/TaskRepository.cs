@@ -121,4 +121,20 @@ public class TaskRepository : ITaskRepository
             .OrderBy(t => t.DueDate)
             .ToList();
     }
+
+    // READ: Get completed tasks belonging to a user
+    public async Task<List<TaskItem>> GetCompletedTasksAsync(int userId)
+    {
+        await using var context =
+            await _factory.CreateDbContextAsync();
+
+        return await context.Tasks
+            .AsNoTracking()
+            .Where(t => t.IsCompleted &&
+                context.Agendas.Any(a =>
+                    a.AgendaID == t.AgendaID &&
+                    a.UserID == userId))
+            .OrderBy(t => t.DueDate)
+            .ToListAsync();
+    }
 }
