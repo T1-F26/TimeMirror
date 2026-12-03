@@ -78,5 +78,17 @@ namespace TimeMirror.Infrastructure.Repositories
             context.ActivityRecords.Update(activity);
             await context.SaveChangesAsync();
         }
+
+        // Get all activities belonging to a task session
+        public async Task<List<ActivityRecord>> GetBySessionIdAsync(int sessionId)
+        {
+            await using var context = await _factory.CreateDbContextAsync();
+
+            return await context.ActivityRecords
+                .AsNoTracking()
+                .Where(a => a.SessionID == sessionId)
+                .OrderBy(a => a.StartTime)
+                .ToListAsync();
+        }
     }
 }
