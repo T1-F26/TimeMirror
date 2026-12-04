@@ -18,6 +18,9 @@ public class ShellViewModel : ViewModelBase
     public ICommand ShowDashboardCommand { get; }
     public ICommand ShowPermissionsCommand { get; }
 
+    // #127 - Vincent: sidebar button for Planned vs Actual
+    public ICommand NavigateComparisonCommand { get; }
+
     public ShellViewModel(INavigationService navigation)
     {
         _navigation = navigation;
@@ -40,5 +43,8 @@ public class ShellViewModel : ViewModelBase
 
         ShowPermissionsCommand = new RelayCommand(
     () => _navigation.NavigateTo<PermissionsViewModel>());
+
+        NavigateComparisonCommand = new RelayCommand(
+    () => _navigation.NavigateTo<ComparisonViewModel>());
     }
 }

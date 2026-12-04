@@ -23,6 +23,9 @@
                 Margin="10"/>
         <Button Content="Permissions"
                 Command="{Binding ShowPermissionsCommand}"
-                Margin="10"/>   
+                Margin="10"/>
+        <Button Content="Planned vs Actual"
+                Command="{Binding NavigateComparisonCommand}"
+                Margin="10"/>
     </StackPanel>
 </UserControl>
