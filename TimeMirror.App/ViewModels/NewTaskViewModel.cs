@@ -21,6 +21,7 @@ public class NewTaskViewModel : ViewModelBase
     private string _title = "";
     private string _description = "";
     private DateTime? _dueDate = DateTime.Today;
+    private string _plannedMinutesText = "";
     private string _errorMessage = "";
     private string _successMessage = "";
 
@@ -43,6 +44,13 @@ public class NewTaskViewModel : ViewModelBase
         set { _dueDate = value; OnPropertyChanged(); }
     }
 
+    // What the user types in the "Planned duration (minutes)" box.
+    // Kept as text so we can show a friendly error if it isn't a number.
+    public string PlannedMinutesText
+    {
+        get => _plannedMinutesText;
+        set { _plannedMinutesText = value; OnPropertyChanged(); }
+    }
     public string ErrorMessage
     {
         get => _errorMessage;
@@ -92,7 +100,8 @@ public class NewTaskViewModel : ViewModelBase
                 Title = Title,
                 Description = Description,
                 DueDate = DueDate ?? default,
-                IsCompleted = IsCompleted
+                IsCompleted = IsCompleted,
+                PlannedMinutes = ParsePlannedMinutes()
             };
 
             var saved = _taskService.CreateTask(task, _currentAgendaId, _userId);
@@ -120,5 +129,20 @@ public class NewTaskViewModel : ViewModelBase
         Description = "";
         DueDate = DateTime.Today;
         IsCompleted = false;
+        PlannedMinutesText = "";
+    }
+
+    // Turns the typed text into a number of minutes.
+    // Blank means "no planned duration" (it's optional).
+    private int? ParsePlannedMinutes()
+    {
+        if (string.IsNullOrWhiteSpace(PlannedMinutesText))
+            return null;
+
+        if (!int.TryParse(PlannedMinutesText.Trim(), out int minutes))
+            throw new ArgumentException(
+                "Planned duration must be a whole number of minutes.");
+
+        return minutes;
     }
 }

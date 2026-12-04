@@ -17,6 +17,25 @@ namespace TimeMirror.Core.Services
                 throw new ArgumentNullException(nameof(repository));
         }
 
+        // US #119 / #122
+        // Planned duration is optional. If given, it must be a sensible
+        // number of minutes (1 minute up to 24 hours).
+        private const int MaxPlannedMinutes = 1440;
+
+        private static void ValidatePlannedMinutes(int? plannedMinutes)
+        {
+            if (plannedMinutes == null)
+                return;
+
+            if (plannedMinutes < 1)
+                throw new ArgumentException(
+                    "Planned duration must be at least 1 minute.");
+
+            if (plannedMinutes > MaxPlannedMinutes)
+                throw new ArgumentException(
+                    $"Planned duration cannot be more than {MaxPlannedMinutes} minutes (24 hours).");
+        }
+
         // Issue #47 - Vincent
         // Creates a new task using the repository.
         public TaskItem CreateTask(TaskItem task, int agendaId, int userId)
@@ -41,7 +60,7 @@ namespace TimeMirror.Core.Services
 
             if (userId <= 0)
                 throw new ArgumentException("User ID is required.");
-
+            ValidatePlannedMinutes(task.PlannedMinutes);
             task.Title = task.Title.Trim();
 
             return _repository.AddTask(agendaId, task, userId);
@@ -65,6 +84,8 @@ namespace TimeMirror.Core.Services
 
             if (task.DueDate == default)
                 throw new ArgumentException("Task must have a due date.");
+
+            ValidatePlannedMinutes(task.PlannedMinutes);
 
             var existing = await _repository.GetByIdAsync(task.TaskID);
 
