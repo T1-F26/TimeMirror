@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="TimeMirror.App.Views.ActivityTracking.ActivityTrackingViewUC"
+<UserControl x:Class="TimeMirror.App.Views.ActivityTracking.ActivityTrackingViewUC"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:activity="clr-namespace:TimeMirror.App.Views.ActivityTracking"
@@ -39,6 +39,10 @@
                                FontSize="16"
                                FontWeight="SemiBold"/>
 
+                    <TextBlock Text="Select a task (stop to pause; start again to resume)."/>
+                    <ComboBox ItemsSource="{Binding AvailableTasks}" SelectedItem="{Binding SelectedTask}"
+                              DisplayMemberPath="Title" IsEnabled="{Binding CanSelectTask}"
+                              MinWidth="200" Margin="0,6,0,6"/>
                     <TextBlock Text="Tracking is controlled manually."
                                FontSize="12"
                                Foreground="#64748B"
@@ -133,6 +137,7 @@
                           RowHeight="36">
 
                     <DataGrid.Columns>
+                        <DataGridTextColumn Header="Session ID" Binding="{Binding SessionID}" Width="80"/>
                         <DataGridTextColumn Header="Application"
                                             Binding="{Binding ApplicationName}"
                                             Width="*"/>

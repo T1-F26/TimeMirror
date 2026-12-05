@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -18,6 +18,16 @@ public class ComparisonViewModel : ViewModelBase
     private readonly UserSession _userSession;
 
     private double? _averageDifference;
+    private double? _meanAbsoluteError;
+    public double? MeanAbsoluteError
+    {
+        get => _meanAbsoluteError;
+        private set
+        {
+            _meanAbsoluteError = value;
+            OnPropertyChanged();
+        }
+    }
     private bool _isBusy;
     private string _errorMessage = "";
 
@@ -83,10 +93,12 @@ public class ComparisonViewModel : ViewModelBase
             AverageDifference = CompletedTasks.Count > 0
                 ? summary.AverageDifferenceMinutes
                 : null;
+            MeanAbsoluteError = CompletedTasks.Count > 0 ? summary.MeanAbsoluteErrorMinutes : null;
         }
         catch (Exception)
         {
             AverageDifference = null;
+            MeanAbsoluteError = null;
             ErrorMessage = "Unable to load the comparison. Please try again.";
         }
         finally
