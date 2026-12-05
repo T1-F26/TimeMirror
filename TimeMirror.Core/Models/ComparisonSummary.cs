@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace TimeMirror.Core.Models
@@ -10,6 +10,7 @@ namespace TimeMirror.Core.Models
         public double AveragePlannedMinutes { get; set; }
         public double AverageActualMinutes { get; set; }
         public double AverageDifferenceMinutes { get; set; }
+        public double MeanAbsoluteErrorMinutes { get; set; }
     }
 
     public class TaskComparison

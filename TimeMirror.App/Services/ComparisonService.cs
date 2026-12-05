@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Threading.Tasks;
 using TimeMirror.Core.Interfaces.Repositories;
@@ -62,6 +62,7 @@ namespace TimeMirror.App.Services
 
                 summary.AverageDifferenceMinutes =
                     summary.Tasks.Average(t => t.DifferenceMinutes);
+                summary.MeanAbsoluteErrorMinutes = summary.Tasks.Average(t => Math.Abs((double)t.DifferenceMinutes));
             }
 
             return summary;
