@@ -23,4 +23,6 @@ public interface ITaskRepository
 
     // Get completed tasks belonging to a user
     Task<List<TaskItem>> GetCompletedTasksAsync(int userId);
+    Task<TaskSession> StartSessionAsync(int userId, int taskId);
+    Task EndSessionAsync(int sessionId, DateTime endTime);
 }

@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -11,7 +11,8 @@ public interface IActivityTrackingService
 {
     bool IsTracking { get; }
 
-    Task StartTrackingAsync(int userId);
+    Task StartTrackingAsync(int userId, int? taskId = null);
+    int? ActiveTaskId { get; }
 
     Task StopTrackingAsync();
 

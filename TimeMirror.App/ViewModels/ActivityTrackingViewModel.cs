@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -16,6 +16,15 @@ public sealed class ActivityTrackingViewModel : ViewModelBase
 {
     private readonly IActivityTrackingService _service;
     private readonly int _userId;
+    private readonly ITaskService _taskService;
+    public ObservableCollection<TaskItem> AvailableTasks { get; } = new();
+    private TaskItem? _selectedTask;
+    public TaskItem? SelectedTask
+    {
+        get => _selectedTask;
+        set { _selectedTask = value; OnPropertyChanged(); }
+    }
+    public bool CanSelectTask => !IsTracking && !IsBusy;
 
     private string _errorMessage = "";
     private bool _isBusy;
@@ -40,6 +49,7 @@ public sealed class ActivityTrackingViewModel : ViewModelBase
         {
             _isBusy = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(CanSelectTask));
         }
     }
 
@@ -51,6 +61,7 @@ public sealed class ActivityTrackingViewModel : ViewModelBase
             _isTracking = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(TrackingStatus));
+            OnPropertyChanged(nameof(CanSelectTask));
         }
     }
 
@@ -73,7 +84,7 @@ public sealed class ActivityTrackingViewModel : ViewModelBase
 
     public ActivityTrackingViewModel(
         IActivityTrackingService service,
-        UserSession session)
+        UserSession session, ITaskService taskService)
     {
         _service = service ??
             throw new ArgumentNullException(nameof(service));
@@ -82,6 +93,7 @@ public sealed class ActivityTrackingViewModel : ViewModelBase
             throw new ArgumentNullException(nameof(session));
 
         _userId = session.CurrentUserId;
+        _taskService = taskService;
 
         IsTracking = _service.IsTracking;
 
@@ -101,6 +113,12 @@ public sealed class ActivityTrackingViewModel : ViewModelBase
 
         try
         {
+            IsTracking = _service.IsTracking;
+            var selectedId = _service.ActiveTaskId ?? SelectedTask?.TaskID;
+            AvailableTasks.Clear();
+            foreach (var task in _taskService.GetTasksByUserId(_userId).Where(t => !t.IsCompleted))
+                AvailableTasks.Add(task);
+            SelectedTask = AvailableTasks.FirstOrDefault(t => t.TaskID == selectedId);
             var records = await _service.GetActivitiesAsync(_userId);
 
             Activities.Clear();
@@ -125,7 +143,7 @@ public sealed class ActivityTrackingViewModel : ViewModelBase
 
     public async Task StartAsync()
     {
-        if (IsBusy || IsTracking)
+        if (IsBusy || _service.IsTracking)
             return;
 
         IsBusy = true;
@@ -134,7 +152,9 @@ public sealed class ActivityTrackingViewModel : ViewModelBase
         try
         {
             // Start recording the active application and window.
-            await _service.StartTrackingAsync(_userId);
+            if (SelectedTask == null)
+                throw new InvalidOperationException("Select a task before starting tracking.");
+            await _service.StartTrackingAsync(_userId, SelectedTask.TaskID);
 
             IsTracking = _service.IsTracking;
         }
@@ -150,7 +170,7 @@ public sealed class ActivityTrackingViewModel : ViewModelBase
 
     public async Task StopAsync()
     {
-        if (IsBusy || !IsTracking)
+        if (IsBusy)
             return;
 
         IsBusy = true;
