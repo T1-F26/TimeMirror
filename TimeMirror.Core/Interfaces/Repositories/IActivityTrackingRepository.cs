@@ -26,6 +26,8 @@ namespace TimeMirror.Core.Interfaces.Repositories
 
         // Update existing activity record
         Task UpdateAsync(ActivityRecord activity);
+
+        // Get activities belonging to a task session
+        Task<List<ActivityRecord>> GetBySessionIdAsync(int sessionId);
     }
 }
-

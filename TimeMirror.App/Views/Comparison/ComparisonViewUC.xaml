@@ -1,0 +1,88 @@
+<UserControl x:Class="TimeMirror.App.Views.Comparison.ComparisonViewUC"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="UserControl_Loaded">
+    
+    <!-- Compare Planned vs Actual (#126) - Vincent
+         DataContext: ComparisonViewModel (#125)
+         Binds to: CompletedTasks (TaskComparison: Title, DueDate,
+                   PlannedMinutes, ActualMinutes, DifferenceMinutes),
+                   AverageDifference, IsBusy, ErrorMessage
+         Shows each completed task's planned vs actual minutes,
+         or an empty-state message when there are no eligible tasks. -->
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+    </UserControl.Resources>
+
+    <StackPanel MaxWidth="750" HorizontalAlignment="Left">
+
+        <TextBlock Text="Planned vs Actual"
+                   FontSize="26"
+                   Margin="0,0,0,5"/>
+
+        <TextBlock Text="Compare how long your completed tasks took against what you planned."
+                   Foreground="Gray"
+                   Margin="0,0,0,15"/>
+
+        <!-- Loading -->
+        <TextBlock Text="Loading comparison..."
+                   Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}"
+                   Margin="0,0,0,10"/>
+
+        <!-- Summary -->
+        <StackPanel Margin="0,0,0,15">
+            <TextBlock Text="Average difference (actual - planned)" Foreground="Gray"/>
+            <TextBlock FontSize="18"
+                       Text="{Binding AverageDifference, StringFormat='{}{0:0.#} min', TargetNullValue='—'}"/>
+            <TextBlock Text="Mean absolute estimation error" Foreground="Gray" Margin="0,8,0,0"/>
+            <TextBlock FontSize="18" Text="{Binding MeanAbsoluteError, StringFormat='{}{0:0.#} min', TargetNullValue='-'}"/>
+        </StackPanel>
+
+        <!-- Completed task comparisons -->
+        <ListView ItemsSource="{Binding CompletedTasks}"
+                  BorderThickness="0">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Task"
+                                    Width="220"
+                                    DisplayMemberBinding="{Binding Title}"/>
+                    <GridViewColumn Header="Due"
+                                    Width="120"
+                                    DisplayMemberBinding="{Binding DueDate, StringFormat='{}{0:MMM d, yyyy}'}"/>
+                    <GridViewColumn Header="Planned (min)"
+                                    Width="100"
+                                    DisplayMemberBinding="{Binding PlannedMinutes}"/>
+                    <GridViewColumn Header="Actual (min)"
+                                    Width="100"
+                                    DisplayMemberBinding="{Binding ActualMinutes}"/>
+                    <GridViewColumn Header="Difference (min)"
+                                    Width="120"
+                                    DisplayMemberBinding="{Binding DifferenceMinutes}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <!-- Empty state (sequence diagram: "No eligible tasks") -->
+        <TextBlock Text="No completed tasks with planned and actual times yet."
+                   Foreground="Gray"
+                   Margin="0,10,0,0">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding CompletedTasks.Count}" Value="0">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+
+        <!-- Error -->
+        <TextBlock Text="{Binding ErrorMessage}"
+                   Foreground="#C0392B"
+                   TextWrapping="Wrap"
+                   Margin="0,10,0,0"/>
+    </StackPanel>
+</UserControl>

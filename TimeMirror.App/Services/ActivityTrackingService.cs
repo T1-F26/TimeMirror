@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -26,13 +26,17 @@ public sealed class ActivityTrackingService : IActivityTrackingService, IAsyncDi
     private Task? _trackingTask;
     private ActivityRecord? _currentActivity;
     private int _userId;
+    private readonly ITaskRepository _taskRepository;
+    private TaskSession? _session;
+    public int? ActiveTaskId => _session?.TaskID;
 
     public bool IsTracking => _trackingTask is { IsCompleted: false };
 
     public ActivityTrackingService(
         IActivityTrackingRepository repository,
-        IPermissionService permissionService)
+        IPermissionService permissionService, ITaskRepository taskRepository)
     {
+        _taskRepository = taskRepository;
         _repository = repository ??
             throw new ArgumentNullException(nameof(repository));
 
@@ -40,7 +44,7 @@ public sealed class ActivityTrackingService : IActivityTrackingService, IAsyncDi
             throw new ArgumentNullException(nameof(permissionService));
     }
 
-    public async Task StartTrackingAsync(int userId)
+    public async Task StartTrackingAsync(int userId, int? taskId = null)
     {
         ValidateUser(userId);
 
@@ -64,6 +68,9 @@ public sealed class ActivityTrackingService : IActivityTrackingService, IAsyncDi
                 return;
 
             _userId = userId;
+            _session = taskId.HasValue
+                ? await _taskRepository.StartSessionAsync(userId, taskId.Value)
+                : null;
 
             _cancel?.Dispose();
             _cancel = new CancellationTokenSource();
@@ -166,7 +173,16 @@ public sealed class ActivityTrackingService : IActivityTrackingService, IAsyncDi
         }
         finally
         {
-            await EndCurrentActivityAsync();
+            var end = DateTime.Now;
+            try { await EndCurrentActivityAsync(); }
+            finally
+            {
+                if (_session != null)
+                {
+                    await _taskRepository.EndSessionAsync(_session.SessionID, end);
+                    _session = null;
+                }
+            }
         }
     }
 
@@ -190,6 +206,7 @@ public sealed class ActivityTrackingService : IActivityTrackingService, IAsyncDi
         var activity = new ActivityRecord
         {
             UserID = _userId,
+            SessionID = _session?.SessionID,
             ApplicationName = windowInfo,
             StartTime = DateTime.Now
         };

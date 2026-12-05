@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="TimeMirror.App.Views.Tasks.TaskDetailsViewUC"
+<UserControl x:Class="TimeMirror.App.Views.Tasks.TaskDetailsViewUC"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:tasks="clr-namespace:TimeMirror.App.Views.Tasks">
@@ -22,6 +22,11 @@
                    Margin="0,0,0,15"/>
 
         <tasks:TaskCardUC/>
+        <TextBlock Text="Actual duration (calculated when saved)"/>
+        <TextBlock Text="{Binding ActualDuration}" Margin="0,4,0,12"/>
+        <TextBlock Text="Completion notes"/>
+        <TextBox Text="{Binding CompletionNotes, UpdateSourceTrigger=PropertyChanged}"
+                 IsReadOnly="{Binding IsViewMode}" MaxLength="500" Margin="0,4,0,12"/>
 
         <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
 

@@ -86,7 +86,15 @@ public class TaskRepository : ITaskRepository
         await using var context =
             await _factory.CreateDbContextAsync();
 
-        context.Tasks.Update(task);
+        var existing = await context.Tasks.SingleAsync(t => t.TaskID == task.TaskID);
+        var sessions = await context.TaskSessions.Where(s => s.TaskID == task.TaskID).ToListAsync();
+        if (task.IsCompleted && sessions.Any(s => s.EndTime == null))
+            throw new InvalidOperationException("Stop tracking before completing this task.");
+        task.ActualMinutes = sessions.Any(s => s.EndTime.HasValue)
+            ? (int)Math.Round(sessions.Where(s => s.EndTime.HasValue)
+                .Sum(s => Math.Max(0, (s.EndTime!.Value - s.StartTime).TotalMinutes)), MidpointRounding.AwayFromZero)
+            : existing.ActualMinutes;
+        context.Entry(existing).CurrentValues.SetValues(task);
 
         await context.SaveChangesAsync();
     }
@@ -120,5 +128,47 @@ public class TaskRepository : ITaskRepository
                 a.UserID == userId))
             .OrderBy(t => t.DueDate)
             .ToList();
+    }
+
+    public async Task<TaskSession> StartSessionAsync(int userId, int taskId)
+    {
+        await using var context = await _factory.CreateDbContextAsync();
+        var task = await context.Tasks.SingleOrDefaultAsync(t => t.TaskID == taskId &&
+            !t.IsCompleted && context.Agendas.Any(a => a.AgendaID == t.AgendaID && a.UserID == userId));
+        if (task == null) throw new InvalidOperationException("Select an incomplete task belonging to you.");
+        if (await context.TaskSessions.AnyAsync(s => s.EndTime == null &&
+            context.Agendas.Any(a => a.AgendaID == s.Task.AgendaID && a.UserID == userId)))
+            throw new InvalidOperationException("An unfinished session exists. Recover it before starting another.");
+        var session = new TaskSession { TaskID = taskId, StartTime = DateTime.Now };
+        context.TaskSessions.Add(session);
+        await context.SaveChangesAsync();
+        return session;
+    }
+
+    public async Task EndSessionAsync(int sessionId, DateTime endTime)
+    {
+        await using var context = await _factory.CreateDbContextAsync();
+        var session = await context.TaskSessions.SingleAsync(s => s.SessionID == sessionId);
+        if (session.EndTime.HasValue) return;
+        session.EndTime = endTime < session.StartTime ? session.StartTime : endTime;
+        session.TotalMinutes = (int)Math.Round((session.EndTime.Value - session.StartTime).TotalMinutes,
+            MidpointRounding.AwayFromZero);
+        await context.SaveChangesAsync();
+    }
+
+    // READ: Get completed tasks belonging to a user
+    public async Task<List<TaskItem>> GetCompletedTasksAsync(int userId)
+    {
+        await using var context =
+            await _factory.CreateDbContextAsync();
+
+        return await context.Tasks
+            .AsNoTracking()
+            .Where(t => t.IsCompleted &&
+                context.Agendas.Any(a =>
+                    a.AgendaID == t.AgendaID &&
+                    a.UserID == userId))
+            .OrderBy(t => t.DueDate)
+            .ToListAsync();
     }
 }

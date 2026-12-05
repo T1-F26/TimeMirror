@@ -58,6 +58,12 @@
                     Width="200"
                     HorizontalAlignment="Left"/>
 
+        <TextBlock Text="Planned duration (minutes)"/>
+        <TextBox Text="{Binding PlannedMinutesText, UpdateSourceTrigger=PropertyChanged}"
+         Width="200"
+         HorizontalAlignment="Left"/>
+
+
         <CheckBox Content="Completed"
                   IsChecked="{Binding IsCompleted}"
                   Margin="0,0,0,16"/>

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using TimeMirror.App.Commands;
@@ -24,6 +24,14 @@ public class TaskViewModel : ViewModelBase
     private string _title = "";
     private string _description = "";
     private DateTime? _dueDate;
+    private string _plannedMinutesText = "";
+    private string _completionNotes = "";
+    public string CompletionNotes
+    {
+        get => _completionNotes;
+        set { _completionNotes = value; OnPropertyChanged(); }
+    }
+    public string ActualDuration => _originalTask?.ActualMinutes is int minutes ? $"{minutes} min" : "Not recorded";
 
     private bool _isCompleted;
     private bool _isViewMode = true;
@@ -74,6 +82,13 @@ public class TaskViewModel : ViewModelBase
     {
         get => _dueDate;
         set { _dueDate = value; OnPropertyChanged(); }
+    }
+
+    // Shown in the "Planned duration (minutes)" box on the TaskCard.
+    public string PlannedMinutesText
+    {
+        get => _plannedMinutesText;
+        set { _plannedMinutesText = value; OnPropertyChanged(); }
     }
 
     // Issue #17 - shown as the 'Completed' checkbox on the TaskCard.
@@ -161,7 +176,10 @@ public class TaskViewModel : ViewModelBase
             Title = task.Title,
             Description = task.Description,
             DueDate = task.DueDate,
-            IsCompleted = task.IsCompleted
+            IsCompleted = task.IsCompleted,
+            PlannedMinutes = task.PlannedMinutes,
+            ActualMinutes = task.ActualMinutes,
+            CompletionNotes = task.CompletionNotes
         };
 
         _agendaId = task.AgendaID;
@@ -171,6 +189,9 @@ public class TaskViewModel : ViewModelBase
         Description = task.Description;
         DueDate = task.DueDate;
         IsCompleted = task.IsCompleted;
+        PlannedMinutesText = task.PlannedMinutes?.ToString() ?? "";
+        CompletionNotes = task.CompletionNotes ?? "";
+        OnPropertyChanged(nameof(ActualDuration));
         IsViewMode = true;
     }
 
@@ -229,9 +250,15 @@ public class TaskViewModel : ViewModelBase
                 Title = Title,
                 Description = Description,
                 DueDate = dueDate,
-                IsCompleted = IsCompleted
+                IsCompleted = IsCompleted,
+                PlannedMinutes = ParsePlannedMinutes(),
+                // Keep values owned by other tasks so saving doesn't erase them.
+                ActualMinutes = _originalTask.ActualMinutes,
+                CompletionNotes = CompletionNotes
             };
 
+            if (CompletionNotes.Length > 500)
+                throw new ArgumentException("Completion notes cannot exceed 500 characters.");
             await _taskService.UpdateTaskAsync(edited);
 
             // The service trims the title, so show exactly what was stored
@@ -254,5 +281,19 @@ public class TaskViewModel : ViewModelBase
         {
             _isSaving = false;
         }
+    }
+
+    // Turns the typed text into a number of minutes.
+    // Blank means "no planned duration" (it's optional).
+    private int? ParsePlannedMinutes()
+    {
+        if (string.IsNullOrWhiteSpace(PlannedMinutesText))
+            return null;
+
+        if (!int.TryParse(PlannedMinutesText.Trim(), out int minutes))
+            throw new ArgumentException(
+                "Planned duration must be a whole number of minutes.");
+
+        return minutes;
     }
 }
