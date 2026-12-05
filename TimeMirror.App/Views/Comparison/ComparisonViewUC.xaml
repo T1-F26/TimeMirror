@@ -1,7 +1,8 @@
 ﻿<UserControl x:Class="TimeMirror.App.Views.Comparison.ComparisonViewUC"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="UserControl_Loaded">
+    
     <!-- Compare Planned vs Actual (#126) - Vincent
          DataContext: ComparisonViewModel (#125)
          Binds to: CompletedTasks (TaskComparison: Title, DueDate,

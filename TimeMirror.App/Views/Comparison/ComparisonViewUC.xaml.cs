@@ -1,26 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using TimeMirror.App.ViewModels;
 
 namespace TimeMirror.App.Views.Comparison
 {
     /// <summary>
-    /// Interaction logic for ComparisonViewUC.xaml
+    /// Compare Planned vs Actual page (#126).
+    /// On load, asks ComparisonViewModel (#125) to load the comparison (#127).
     /// </summary>
     public partial class ComparisonViewUC : UserControl
     {
         public ComparisonViewUC()
         {
             InitializeComponent();
+        }
+
+        private async void UserControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is ComparisonViewModel vm)
+                await vm.LoadAsync();
         }
     }
 }
