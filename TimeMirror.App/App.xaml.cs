@@ -44,6 +44,7 @@ public partial class App : Application
         services.AddSingleton<IActivityTrackingRepository, ActivityTrackingRepository>();
         services.AddSingleton<IPermissionRepository, PermissionRepository>();
 
+
         // Current user
         services.AddSingleton<UserSession>();
 
@@ -54,6 +55,8 @@ public partial class App : Application
         services.AddSingleton<IDashboardService, DashboardService>();
         services.AddSingleton<IPermissionService, PermissionService>();
         services.AddSingleton<IComparisonService, ComparisonService>();
+        services.AddSingleton<IAnalyticsService, AnalyticsService>();
+
         // Navigation
         services.AddSingleton<INavigationService, NavigationService>();
 
@@ -66,6 +69,7 @@ public partial class App : Application
         services.AddTransient<DashboardViewModel>();
         services.AddTransient<PermissionsViewModel>();
         services.AddTransient<ComparisonViewModel>();
+        services.AddTransient<AnalyticsViewModel>();
         services.AddTransient<NewTaskViewModel>(provider =>
         {
             var taskService =
