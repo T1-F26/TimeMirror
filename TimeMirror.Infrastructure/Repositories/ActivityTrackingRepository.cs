@@ -52,6 +52,8 @@ namespace TimeMirror.Infrastructure.Repositories
 
             return await context.ActivityRecords
                 .AsNoTracking()
+                .Include(a => a.Session)
+                .ThenInclude(s => s!.Task)
                 .Where(a =>
                     a.UserID == userId &&
                     a.StartTime < endDate &&
