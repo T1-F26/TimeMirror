@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../TimeMirror.Core/Models/ActivityRecord.cs" />
+    <Compile Include="../../TimeMirror.Core/Models/TaskSession.cs" />
+    <Compile Include="../../TimeMirror.Core/Models/TaskItem.cs" />
+    <Compile Include="../../TimeMirror.Core/Models/ApplicationUsage.cs" />
+    <Compile Include="../../TimeMirror.Core/Models/TaskUsage.cs" />
+    <Compile Include="../../TimeMirror.Core/Models/AnalyticsSummary.cs" />
+    <Compile Include="../../TimeMirror.Core/Interfaces/Repositories/IActivityTrackingRepository.cs" />
+    <Compile Include="../../TimeMirror.Core/Interfaces/Services/IAnalyticsService.cs" />
+    <Compile Include="../../TimeMirror.App/Services/AnalyticsService.cs" />
+  </ItemGroup>
+</Project>
