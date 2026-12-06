@@ -2,6 +2,8 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+   
+
     <StackPanel Background="#202938">
         <TextBlock Text="TimeMirror"
                    Foreground="White"
@@ -27,5 +29,8 @@
         <Button Content="Planned vs Actual"
                 Command="{Binding NavigateComparisonCommand}"
                 Margin="10"/>
+        <Button Content="Time Analytics"
+            Command="{Binding NavigateAnalyticsCommand}"
+            Margin="10"/>
     </StackPanel>
 </UserControl>

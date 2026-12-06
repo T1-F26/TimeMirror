@@ -8,6 +8,7 @@
              xmlns:dashboard="clr-namespace:TimeMirror.App.Views.Dashboard"
              xmlns:permissions="clr-namespace:TimeMirror.App.Views.Permissions"
              xmlns:comparison="clr-namespace:TimeMirror.App.Views.Comparison"
+                          xmlns:analytics="clr-namespace:TimeMirror.App.Views.Analytics"
              >
 
     <Application.Resources>
@@ -45,6 +46,11 @@
         <!-- Compare Planned vs Actual (#127) -->
         <DataTemplate DataType="{x:Type vm:ComparisonViewModel}">
             <comparison:ComparisonViewUC/>
+        </DataTemplate>
+
+        <!-- View Time Usage Analytics (#155) -->
+        <DataTemplate DataType="{x:Type vm:AnalyticsViewModel}">
+            <analytics:AnalyticsViewUC/>
         </DataTemplate>
 
     </Application.Resources>
