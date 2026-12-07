@@ -109,6 +109,11 @@ namespace TimeMirror.Infrastructure.Migrations
                     b.Property<int?>("PlannedMinutes")
                         .HasColumnType("int");
 
+                    b.Property<int>("Priority")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(3);
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
