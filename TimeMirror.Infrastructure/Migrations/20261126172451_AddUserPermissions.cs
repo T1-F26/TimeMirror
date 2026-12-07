@@ -10,6 +10,36 @@ namespace TimeMirror.Infrastructure.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            // Create the UserPermissions table if missing
+            migrationBuilder.Sql(@"
+                IF OBJECT_ID(N'dbo.UserPermissions', N'U') IS NULL
+                BEGIN
+                    CREATE TABLE dbo.UserPermissions
+                    (
+                        PermissionID INT IDENTITY(1,1) NOT NULL,
+                        UserID INT NOT NULL,
+                        PermissionType NVARCHAR(50) NOT NULL,
+                        IsGranted BIT NOT NULL DEFAULT (0),
+
+                        CONSTRAINT PK_UserPermissions
+                            PRIMARY KEY (PermissionID),
+
+                        CONSTRAINT FK_UserPermissions_Users_UserID
+                            FOREIGN KEY (UserID)
+                            REFERENCES dbo.Users (UserID)
+                            ON DELETE CASCADE
+                    );
+
+                    CREATE UNIQUE INDEX
+                        IX_UserPermissions_UserID_PermissionType
+                    ON dbo.UserPermissions
+                    (
+                        UserID,
+                        PermissionType
+                    );
+                END;
+            ");
+
             migrationBuilder.Sql(@"
         INSERT INTO UserPermissions
         (

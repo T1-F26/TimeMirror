@@ -15,9 +15,29 @@ namespace TimeMirror.Infrastructure.Migrations
                 DECLARE @Now DATETIME2 = SYSDATETIME();
                 DECLARE @Today DATETIME2 = CAST(@Now AS DATE);
 
+                -- Create the test user if missing
+                IF NOT EXISTS (
+                    SELECT 1 FROM Users
+                    WHERE Email = 'test@timemirror.local'
+                )
+                BEGIN
+                    INSERT INTO Users (Name, Email)
+                    VALUES ('Test User', 'test@timemirror.local');
+                END;
+
                 SELECT @UserID = UserID
                 FROM Users
                 WHERE Email = 'test@timemirror.local';
+
+                -- Create the test user's agenda if missing
+                IF NOT EXISTS (
+                    SELECT 1 FROM Agendas
+                    WHERE UserID = @UserID
+                )
+                BEGIN
+                    INSERT INTO Agendas (UserID, Description)
+                    VALUES (@UserID, 'My Test Agenda');
+                END;
 
                 SELECT @AgendaID = AgendaID
                 FROM Agendas
