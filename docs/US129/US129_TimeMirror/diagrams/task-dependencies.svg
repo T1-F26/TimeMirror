@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470"><title>Task dependencies</title>
+<rect x="0" y="0" width="1200" height="470" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<rect x="24" y="22" width="1152" height="110" rx="12" fill="#11243b" stroke="#11243b" stroke-width="2"/>
+<text x="50" y="77" font-family="Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#ffffff">Task dependencies</text>
+<text x="50" y="108" font-family="Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#d9e8fa">US129  /  Implementation order and release gate</text>
+<rect x="29" y="184" width="147" height="98" rx="12" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="45" y="218" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#23374d">Design</text>
+<text x="45" y="249" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">Review scope</text>
+<path d="M177,232 L192,232" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="192,232 182,237 182,227" fill="#155faf"/>
+<rect x="194" y="184" width="147" height="98" rx="12" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="210" y="218" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#23374d">#133</text>
+<text x="210" y="249" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">Verify enum</text>
+<path d="M342,232 L357,232" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="357,232 347,237 347,227" fill="#155faf"/>
+<rect x="359" y="184" width="147" height="98" rx="12" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="375" y="218" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#23374d">#130</text>
+<text x="375" y="249" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">EF migration</text>
+<path d="M507,232 L522,232" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="522,232 512,237 512,227" fill="#155faf"/>
+<rect x="524" y="184" width="147" height="98" rx="12" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="540" y="218" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#23374d">#131</text>
+<text x="540" y="249" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">Validate service</text>
+<path d="M672,232 L687,232" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="687,232 677,237 677,227" fill="#155faf"/>
+<rect x="689" y="184" width="147" height="98" rx="12" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="705" y="218" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#23374d">#135</text>
+<text x="705" y="249" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">Bind selection</text>
+<path d="M837,232 L852,232" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="852,232 842,237 842,227" fill="#155faf"/>
+<rect x="854" y="184" width="147" height="98" rx="12" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="870" y="218" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#23374d">#132</text>
+<text x="870" y="249" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">Update WPF</text>
+<path d="M1002,232 L1017,232" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="1017,232 1007,237 1007,227" fill="#155faf"/>
+<rect x="1019" y="184" width="147" height="98" rx="12" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="1035" y="218" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#23374d">#134</text>
+<text x="1035" y="249" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">Accept story</text>
+<rect x="500" y="337" width="650" height="93" rx="12" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="516" y="371" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#23374d">Release gate</text>
+<text x="516" y="402" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">Pass acceptance on both the upgraded database and a blank database.</text>
+<path d="M1092,283 L1092,335" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="1092,335 1087,325 1097,325" fill="#155faf"/>
+</svg>
