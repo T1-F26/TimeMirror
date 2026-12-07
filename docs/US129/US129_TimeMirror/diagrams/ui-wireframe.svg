@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="610" viewBox="0 0 1200 610"><title>Task priority wireframe</title>
+<rect x="0" y="0" width="1200" height="610" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<rect x="24" y="22" width="1152" height="110" rx="12" fill="#11243b" stroke="#11243b" stroke-width="2"/>
+<text x="50" y="77" font-family="Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#ffffff">Task priority wireframe</text>
+<text x="50" y="108" font-family="Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#d9e8fa">US129  /  Native WPF controls and text indicators</text>
+<rect x="48" y="163" width="523" height="270" rx="12" fill="#f8fafc" stroke="#a9bfd5" stroke-width="2"/>
+<text x="70" y="205" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#23374d">Create task</text>
+<text x="70" y="242" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#23374d">Title</text>
+<rect x="70" y="251" width="473" height="36" rx="4" fill="#ffffff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="80" y="273" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">Write sprint notes</text>
+<text x="70" y="311" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#23374d">Priority</text>
+<rect x="70" y="321" width="215" height="36" rx="4" fill="#ffffff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="81" y="343" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#23374d">Low    v</text>
+<text x="303" y="344" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">Options  High / Low</text>
+<rect x="364" y="376" width="85" height="37" rx="4" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="406" y="398" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#23374d">Cancel</text>
+<rect x="458" y="376" width="85" height="37" rx="4" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="500" y="398" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#23374d">Save</text>
+<rect x="629" y="163" width="523" height="270" rx="12" fill="#f8fafc" stroke="#a9bfd5" stroke-width="2"/>
+<text x="651" y="205" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#23374d">Edit task</text>
+<text x="651" y="242" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#23374d">Title</text>
+<rect x="651" y="251" width="473" height="36" rx="4" fill="#ffffff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="661" y="273" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">Review design</text>
+<text x="651" y="311" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#23374d">Priority</text>
+<rect x="651" y="321" width="215" height="36" rx="4" fill="#ffffff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="662" y="343" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#23374d">High    v</text>
+<text x="884" y="344" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">Options  High / Low</text>
+<rect x="945" y="376" width="85" height="37" rx="4" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="987" y="398" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#23374d">Cancel</text>
+<rect x="1039" y="376" width="85" height="37" rx="4" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="1081" y="398" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#23374d">Save</text>
+<rect x="48" y="457" width="523" height="115" rx="12" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="64" y="491" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#23374d">Task list</text>
+<text x="64" y="522" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">Write sprint notes                         Low</text>
+<text x="64" y="547" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">Review design                                High</text>
+<rect x="629" y="457" width="523" height="115" rx="12" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="645" y="491" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#23374d">Agenda</text>
+<text x="645" y="522" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">09:00  Write sprint notes             Low</text>
+<text x="645" y="547" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">11:00  Review design                   High</text>
+</svg>
