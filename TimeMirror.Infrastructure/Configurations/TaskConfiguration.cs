@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using TimeMirror.Core.Enums;
 using TimeMirror.Core.Models;
 
 namespace TimeMirror.Infrastructure.Configurations
@@ -18,6 +19,11 @@ namespace TimeMirror.Infrastructure.Configurations
                    .HasForeignKey(s => s.TaskID)
                    .IsRequired()
                    .OnDelete(DeleteBehavior.Cascade);
+
+            builder.Property(t => t.Priority)
+                .HasConversion<int>()
+                .HasDefaultValue(TaskPriority.Low)
+                .IsRequired();
         }
     }
 }
