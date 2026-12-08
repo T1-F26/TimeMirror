@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../TimeMirror.Core/Models/TaskItem.cs" />
+    <Compile Include="../../TimeMirror.Core/Models/TaskSession.cs" />
+    <Compile Include="../../TimeMirror.Core/Models/ActivityRecord.cs" />
+    <Compile Include="../../TimeMirror.Core/Enums/TaskPriority.cs" />
+    <Compile Include="../../TimeMirror.Core/Interfaces/Services/IAgendaExportService.cs" />
+    <Compile Include="../../TimeMirror.Core/Services/CsvAgendaExportService.cs" />
+  </ItemGroup>
+</Project>
