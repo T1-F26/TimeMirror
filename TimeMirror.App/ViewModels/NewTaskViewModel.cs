@@ -4,6 +4,7 @@ using TimeMirror.App.Commands;
 using TimeMirror.App.Services;
 using TimeMirror.Core.Interfaces.Services;
 using TimeMirror.Core.Models;
+using TimeMirror.Core.Enums;
 
 namespace TimeMirror.App.ViewModels;
 
@@ -74,6 +75,16 @@ public class NewTaskViewModel : ViewModelBase
         get => _isCompleted;
         set { _isCompleted = value; OnPropertyChanged(); }
     }
+
+    // Issue #135 - bound to the Priority dropdown on TaskCardUC (#132).
+    // Low is the default priority for new tasks.
+    private TaskPriority _priority = TaskPriority.Low;
+    public TaskPriority Priority
+    {
+        get => _priority;
+        set { _priority = value; OnPropertyChanged(); }
+    }
+
     private readonly int _currentAgendaId;
 
     // UserSession comes in through dependency injection.
@@ -101,6 +112,7 @@ public class NewTaskViewModel : ViewModelBase
                 Description = Description,
                 DueDate = DueDate ?? default,
                 IsCompleted = IsCompleted,
+                Priority = Priority,
                 PlannedMinutes = ParsePlannedMinutes()
             };
 
@@ -129,6 +141,7 @@ public class NewTaskViewModel : ViewModelBase
         Description = "";
         DueDate = DateTime.Today;
         IsCompleted = false;
+        Priority = TaskPriority.Low;
         PlannedMinutesText = "";
     }
 

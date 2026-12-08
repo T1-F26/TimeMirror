@@ -5,6 +5,7 @@ using TimeMirror.App.Commands;
 using TimeMirror.App.Services;
 using TimeMirror.Core.Interfaces.Services;
 using TimeMirror.Core.Models;
+using TimeMirror.Core.Enums;
 
 namespace TimeMirror.App.ViewModels;
 
@@ -34,6 +35,7 @@ public class TaskViewModel : ViewModelBase
     public string ActualDuration => _originalTask?.ActualMinutes is int minutes ? $"{minutes} min" : "Not recorded";
 
     private bool _isCompleted;
+    private TaskPriority _priority = TaskPriority.Low;
     private bool _isViewMode = true;
     private string _errorMessage = "";
     private string _successMessage = "";
@@ -96,6 +98,12 @@ public class TaskViewModel : ViewModelBase
     {
         get => _isCompleted;
         set { _isCompleted = value; OnPropertyChanged(); }
+    }
+    // Issue #135 - bound to the Priority dropdown on TaskCardUC (#132).
+    public TaskPriority Priority
+    {
+        get => _priority;
+        set { _priority = value; OnPropertyChanged(); }
     }
 
     // TaskCardUC makes its fields read-only/disabled when this is true.
@@ -177,6 +185,7 @@ public class TaskViewModel : ViewModelBase
             Description = task.Description,
             DueDate = task.DueDate,
             IsCompleted = task.IsCompleted,
+            Priority = task.Priority,
             PlannedMinutes = task.PlannedMinutes,
             ActualMinutes = task.ActualMinutes,
             CompletionNotes = task.CompletionNotes
@@ -189,6 +198,7 @@ public class TaskViewModel : ViewModelBase
         Description = task.Description;
         DueDate = task.DueDate;
         IsCompleted = task.IsCompleted;
+        Priority = task.Priority;
         PlannedMinutesText = task.PlannedMinutes?.ToString() ?? "";
         CompletionNotes = task.CompletionNotes ?? "";
         OnPropertyChanged(nameof(ActualDuration));
@@ -251,6 +261,7 @@ public class TaskViewModel : ViewModelBase
                 Description = Description,
                 DueDate = dueDate,
                 IsCompleted = IsCompleted,
+                Priority = Priority,
                 PlannedMinutes = ParsePlannedMinutes(),
                 // Keep values owned by other tasks so saving doesn't erase them.
                 ActualMinutes = _originalTask.ActualMinutes,
