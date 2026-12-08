@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TimeMirror.Core.Enums;
 
 namespace TimeMirror.Core.Models
 {
@@ -24,5 +25,7 @@ namespace TimeMirror.Core.Models
         public string? CompletionNotes { get; set; }
 
         public List<TaskSession> Sessions { get; set; } = new();
+
+        public TaskPriority Priority { get; set; } = TaskPriority.Low;
     }
 }

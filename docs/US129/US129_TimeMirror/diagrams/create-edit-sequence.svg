@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740"><title>Create and edit task sequence</title>
+<rect x="0" y="0" width="1200" height="740" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<rect x="24" y="22" width="1152" height="110" rx="12" fill="#11243b" stroke="#11243b" stroke-width="2"/>
+<text x="50" y="77" font-family="Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#ffffff">Create and edit task sequence</text>
+<text x="50" y="108" font-family="Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#d9e8fa">US129  /  Initialization, validation and save</text>
+<rect x="9" y="153" width="182" height="42" rx="12" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="100" y="180" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#23374d">WPF form</text>
+<path d="M100,195 L100,649" fill="none" stroke="#a9bfd5" stroke-width="2"/>
+<rect x="254" y="153" width="182" height="42" rx="12" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="345" y="180" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#23374d">Task VM</text>
+<path d="M345,195 L345,649" fill="none" stroke="#a9bfd5" stroke-width="2"/>
+<rect x="509" y="153" width="182" height="42" rx="12" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="600" y="180" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#23374d">Task service</text>
+<path d="M600,195 L600,649" fill="none" stroke="#a9bfd5" stroke-width="2"/>
+<rect x="764" y="153" width="182" height="42" rx="12" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="855" y="180" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#23374d">Repository / EF</text>
+<path d="M855,195 L855,649" fill="none" stroke="#a9bfd5" stroke-width="2"/>
+<rect x="1009" y="153" width="182" height="42" rx="12" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="1100" y="180" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#23374d">SQL Server</text>
+<path d="M1100,195 L1100,649" fill="none" stroke="#a9bfd5" stroke-width="2"/>
+<text x="36" y="222" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#155faf">Create</text>
+<path d="M100,248 L345,248" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="345,248 335,253 335,243" fill="#155faf"/>
+<text x="222.5" y="239" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#23374d">Open with Low selected</text>
+<text x="36" y="280" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#155faf">Edit</text>
+<path d="M345,305 L600,305" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="600,305 590,310 590,300" fill="#155faf"/>
+<text x="472.5" y="296" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#23374d">Load task</text>
+<path d="M600,339 L855,339" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="855,339 845,344 845,334" fill="#155faf"/>
+<text x="727.5" y="330" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#23374d">Read stored priority</text>
+<path d="M855,373 L1100,373" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="1100,373 1090,378 1090,368" fill="#155faf"/>
+<text x="977.5" y="364" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#23374d">Read task row</text>
+<path d="M1100,407 L345,407" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="345,407 355,402 355,412" fill="#155faf"/>
+<text x="722.5" y="398" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#23374d">Stored value returns through repository and service</text>
+<path d="M345,441 L100,441" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="100,441 110,436 110,446" fill="#155faf"/>
+<text x="222.5" y="432" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#23374d">Show current priority</text>
+<text x="36" y="472" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#155faf">Save</text>
+<path d="M100,503 L345,503" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="345,503 335,508 335,498" fill="#155faf"/>
+<text x="222.5" y="494" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#23374d">Submit selection</text>
+<path d="M345,539 L600,539" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="600,539 590,544 590,534" fill="#155faf"/>
+<text x="472.5" y="530" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#23374d">Create or update</text>
+<path d="M600,575 L855,575" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="855,575 845,580 845,570" fill="#155faf"/>
+<text x="727.5" y="566" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#23374d">If valid, persist task</text>
+<path d="M855,609 L1100,609" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="1100,609 1090,614 1090,604" fill="#155faf"/>
+<text x="977.5" y="600" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#23374d">Insert or update</text>
+<path d="M1100,643 L100,643" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="100,643 110,638 110,648" fill="#155faf"/>
+<text x="600.0" y="634" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#23374d">On success, return through existing save and refresh flow</text>
+<text x="36" y="691" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#23374d">If invalid, service returns a validation error and skips the write. Keep the form open.</text>
+<text x="36" y="722" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#23374d">Cancel exits through the existing form flow without saving the pending selection.</text>
+</svg>

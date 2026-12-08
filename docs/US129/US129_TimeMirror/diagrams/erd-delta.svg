@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="475" viewBox="0 0 1200 475"><title>ERD delta</title>
+<rect x="0" y="0" width="1200" height="475" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<rect x="24" y="22" width="1152" height="110" rx="12" fill="#11243b" stroke="#11243b" stroke-width="2"/>
+<text x="50" y="77" font-family="Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#ffffff">ERD delta</text>
+<text x="50" y="108" font-family="Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#d9e8fa">US129  /  SQL Server schema and backfill</text>
+<rect x="48" y="170" width="460" height="174" rx="12" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="64" y="204" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#23374d">Existing task entity</text>
+<text x="64" y="235" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">Existing primary key and foreign keys</text>
+<text x="64" y="260" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">Existing task fields and relationships</text>
+<text x="64" y="285" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">Priority field absent from the supplied model</text>
+<rect x="655" y="170" width="495" height="174" rx="12" fill="#eef5ff" stroke="#a9bfd5" stroke-width="2"/>
+<text x="671" y="204" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#23374d">Task entity after US129</text>
+<text x="671" y="235" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">Existing primary key, fields and foreign keys</text>
+<text x="671" y="260" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">+ Priority  INT  NOT NULL</text>
+<text x="671" y="285" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#23374d">DEFAULT and existing rows = verified Low value</text>
+<path d="M510,254 L653,254" fill="none" stroke="#155faf" stroke-width="2"/>
+<polygon points="653,254 643,259 643,249" fill="#155faf"/>
+<text x="581" y="236" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#23374d">EF migration</text>
+<text x="49" y="397" font-family="Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#23374d">The column belongs to the existing task table. No new relationship is required.</text>
+<text x="49" y="430" font-family="Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#23374d">Confirm the physical table name and enum integers in #133 and #130.</text>
+</svg>
