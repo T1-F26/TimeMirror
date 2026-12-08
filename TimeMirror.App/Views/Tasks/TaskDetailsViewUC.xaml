@@ -5,10 +5,11 @@
 
     <!-- View Task (#68) / Edit Task (#45) - Vincent
          Shows a saved task in the reusable TaskCardUC (#53).
-         DataContext is TaskViewModel (#54, #55, #35).
+         DataContext is TaskViewModel (#54, #55, #35, #139).
          #37: Edit unlocks the card (IsViewMode = false); Save / Cancel lock it again.
          #42: while editing, Back is hidden so the user can't leave with unsaved
-              changes. Save or Cancel returns the page to view mode first. -->
+              changes. Save or Cancel returns the page to view mode first.
+         #140: manual actual duration entry for completed tasks (#136). -->
 
     <UserControl.Resources>
         <!-- Built-in WPF converter: true -> Visible, false -> Collapsed -->
@@ -24,6 +25,34 @@
         <tasks:TaskCardUC/>
         <TextBlock Text="Actual duration (calculated when saved)"/>
         <TextBlock Text="{Binding ActualDuration}" Margin="0,4,0,12"/>
+
+        <!-- Issue #140 - Vincent: manual actual duration (#136)
+             Only shown for completed tasks while not editing (CanEditManualDuration).
+             Save replaces the actual duration; Cancel restores the saved value. -->
+        <StackPanel Visibility="{Binding CanEditManualDuration, Converter={StaticResource BoolToVisibility}}"
+                    Margin="0,0,0,12">
+            <TextBlock Text="Manual actual duration (minutes)"/>
+            <TextBox Text="{Binding ManualMinutesText, UpdateSourceTrigger=PropertyChanged}"
+                     Width="120"
+                     HorizontalAlignment="Left"
+                     Margin="0,4,0,4"/>
+            <TextBlock Text="Replaces the actual duration; tracking history is unchanged."
+                       Foreground="Gray"
+                       FontSize="11"
+                       Margin="0,0,0,6"/>
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Save manual duration"
+                        Command="{Binding SaveManualDurationCommand}"
+                        Width="160"
+                        Padding="4"
+                        Margin="0,0,10,0"/>
+                <Button Content="Cancel"
+                        Command="{Binding CancelManualDurationCommand}"
+                        Width="100"
+                        Padding="4"/>
+            </StackPanel>
+        </StackPanel>
+
         <TextBlock Text="Completion notes"/>
         <TextBox Text="{Binding CompletionNotes, UpdateSourceTrigger=PropertyChanged}"
                  IsReadOnly="{Binding IsViewMode}" MaxLength="500" Margin="0,4,0,12"/>
