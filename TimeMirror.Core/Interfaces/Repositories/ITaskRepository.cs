@@ -25,4 +25,8 @@ public interface ITaskRepository
     Task<List<TaskItem>> GetCompletedTasksAsync(int userId);
     Task<TaskSession> StartSessionAsync(int userId, int taskId);
     Task EndSessionAsync(int sessionId, DateTime endTime);
+
+
+    // #138 - Set a manual actual duration on a completed task owned by the user
+    Task SetActualMinutesAsync(int userId, int taskId, int minutes);
 }

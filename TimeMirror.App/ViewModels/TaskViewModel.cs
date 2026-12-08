@@ -11,14 +11,21 @@ namespace TimeMirror.App.ViewModels;
 
 // View Task - Maryam (#54), Vincent (#55)
 // Edit Task - Maryam (#35)
+// Manual duration - Vincent (#139)
 // Backs the reusable TaskCardUC (#53). The card starts in ViewMode (read-only).
 // #55: the task is retrieved by ID through ITaskService (LoadTaskByIdAsync).
 // #35: Edit switches the card to edit mode, Save sends the changes to
 //      ITaskService.UpdateTaskAsync (#39), Cancel discards them.
+// #139: on a completed task, the actual duration can be replaced manually
+//       through ITaskService.SetManualDurationAsync (#138).
 public class TaskViewModel : ViewModelBase
 {
     private readonly ITaskService _taskService;
     private readonly INavigationService _navigation;
+    private readonly UserSession _userSession;
+
+    // Issue #139 - Vincent: manual actual duration entry (#136)
+    private string _manualMinutesText = "";
 
     private int _taskId;
     private int _agendaId;
@@ -46,10 +53,11 @@ public class TaskViewModel : ViewModelBase
     private TaskItem? _originalTask;
 
     // Services come in through dependency injection.
-    public TaskViewModel(ITaskService taskService, INavigationService navigation)
+    public TaskViewModel(ITaskService taskService, INavigationService navigation, UserSession userSession)
     {
         _taskService = taskService;
         _navigation = navigation;
+        _userSession = userSession;
 
         BackCommand = new RelayCommand(
             () => _navigation.NavigateTo<AgendaViewModel>());
@@ -58,6 +66,10 @@ public class TaskViewModel : ViewModelBase
         EditCommand = new RelayCommand(EnterEditMode);
         SaveCommand = new RelayCommand(() => _ = SaveAsync());
         CancelCommand = new RelayCommand(CancelEdit);
+
+        // Issue #139
+        SaveManualDurationCommand = new RelayCommand(() => _ = SaveManualDurationAsync());
+        CancelManualDurationCommand = new RelayCommand(CancelManualDuration);
     }
 
     public int TaskId
@@ -116,6 +128,7 @@ public class TaskViewModel : ViewModelBase
             _isViewMode = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(IsEditMode));
+            OnPropertyChanged(nameof(CanEditManualDuration));
         }
     }
 
@@ -143,6 +156,21 @@ public class TaskViewModel : ViewModelBase
     public ICommand EditCommand { get; }
     public ICommand SaveCommand { get; }
     public ICommand CancelCommand { get; }
+
+    // Issue #139 - Vincent
+    // Text box value for the manual actual duration (whole minutes).
+    public string ManualMinutesText
+    {
+        get => _manualMinutesText;
+        set { _manualMinutesText = value; OnPropertyChanged(); }
+    }
+
+    // Manual entry is only for completed tasks, and not while the card is being edited.
+    public bool CanEditManualDuration =>
+        _originalTask?.IsCompleted == true && IsViewMode;
+
+    public ICommand SaveManualDurationCommand { get; }
+    public ICommand CancelManualDurationCommand { get; }
 
     // Issue #55 - Vincent
     // Retrieves the persisted task through the task service,
@@ -202,6 +230,11 @@ public class TaskViewModel : ViewModelBase
         PlannedMinutesText = task.PlannedMinutes?.ToString() ?? "";
         CompletionNotes = task.CompletionNotes ?? "";
         OnPropertyChanged(nameof(ActualDuration));
+
+        // Issue #139
+        ManualMinutesText = task.ActualMinutes?.ToString() ?? "";
+        OnPropertyChanged(nameof(CanEditManualDuration));
+
         IsViewMode = true;
     }
 
@@ -306,5 +339,66 @@ public class TaskViewModel : ViewModelBase
                 "Planned duration must be a whole number of minutes.");
 
         return minutes;
+    }
+
+    // Issue #139 - Vincent
+    // Validates the typed minutes and replaces the task's actual duration
+    // through ITaskService.SetManualDurationAsync (#138).
+    private async Task SaveManualDurationAsync()
+    {
+        if (_isSaving || _originalTask == null)
+            return;
+
+        ErrorMessage = "";
+        SuccessMessage = "";
+
+        // Whole minutes only: rejects blank, decimals and numbers that are too big.
+        if (string.IsNullOrWhiteSpace(ManualMinutesText) ||
+            !int.TryParse(ManualMinutesText.Trim(), out int minutes))
+        {
+            ErrorMessage = "Manual duration must be a whole number of minutes.";
+            return;
+        }
+
+        if (minutes < 0)
+        {
+            ErrorMessage = "Manual duration cannot be negative.";
+            return;
+        }
+
+        _isSaving = true;
+
+        try
+        {
+            await _taskService.SetManualDurationAsync(
+                _userSession.CurrentUserId, TaskId, minutes);
+
+            _originalTask.ActualMinutes = minutes;
+            ManualMinutesText = minutes.ToString();
+            OnPropertyChanged(nameof(ActualDuration));
+            SuccessMessage = $"Actual duration set to {minutes} min.";
+        }
+        catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException)
+        {
+            // Not completed, active session, not your task, etc.
+            ErrorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = $"Could not save the manual duration: {ex.Message}";
+        }
+        finally
+        {
+            _isSaving = false;
+        }
+    }
+
+    // Issue #139 - Vincent
+    // Puts the saved actual duration back in the box without changing anything.
+    private void CancelManualDuration()
+    {
+        ErrorMessage = "";
+        SuccessMessage = "";
+        ManualMinutesText = _originalTask?.ActualMinutes?.ToString() ?? "";
     }
 }

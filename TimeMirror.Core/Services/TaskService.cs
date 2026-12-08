@@ -111,6 +111,24 @@ namespace TimeMirror.Core.Services
             await _repository.UpdateAsync(task);
         }
 
+
+        // Issue #138 - Vincent
+        // Replaces the task's actual duration with a manual value (whole minutes).
+        // The repository checks ownership, completion and active sessions.
+        public async Task SetManualDurationAsync(int userId, int taskId, int minutes)
+        {
+            if (userId <= 0)
+                throw new ArgumentException("User ID is required.");
+
+            if (taskId <= 0)
+                throw new ArgumentException("Task ID is required.");
+
+            if (minutes < 0)
+                throw new ArgumentException("Manual duration cannot be negative.");
+
+            await _repository.SetActualMinutesAsync(userId, taskId, minutes);
+        }
+
         // Issue #57
         // Retrieves a specific task from the repository.
         public async Task<TaskItem?> GetTaskByIdAsync(int taskId)

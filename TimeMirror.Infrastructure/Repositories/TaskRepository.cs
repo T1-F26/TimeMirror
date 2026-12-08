@@ -171,4 +171,34 @@ public class TaskRepository : ITaskRepository
             .OrderBy(t => t.DueDate)
             .ToListAsync();
     }
+
+
+    // #138 - Vincent: set a manual actual duration on a completed task.
+    // Separate from UpdateAsync because UpdateAsync recalculates
+    // ActualMinutes from tracked sessions, which would overwrite the manual value.
+    public async Task SetActualMinutesAsync(int userId, int taskId, int minutes)
+    {
+        await using var context =
+            await _factory.CreateDbContextAsync();
+
+        var task = await context.Tasks.SingleOrDefaultAsync(t =>
+            t.TaskID == taskId &&
+            context.Agendas.Any(a =>
+                a.AgendaID == t.AgendaID &&
+                a.UserID == userId));
+
+        if (task == null)
+            throw new InvalidOperationException("Task not found for this user.");
+
+        if (!task.IsCompleted)
+            throw new InvalidOperationException("Only completed tasks can have a manual duration.");
+
+        if (await context.TaskSessions.AnyAsync(s =>
+                s.TaskID == taskId && s.EndTime == null))
+            throw new InvalidOperationException("Stop tracking before setting a manual duration.");
+
+        task.ActualMinutes = minutes;
+
+        await context.SaveChangesAsync();
+    }
 }
