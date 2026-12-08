@@ -1,0 +1,3 @@
+﻿Title,Description,DueDate,Priority,IsCompleted,PlannedMinutes,ActualMinutes
+"Client meeting","Discuss renewal",2026-12-09T10:30:00,High,false,60,
+"Review, notes","Completed review",2026-12-09T14:00:00,Low,true,30,25
