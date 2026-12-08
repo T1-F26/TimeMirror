@@ -1,6 +1,8 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using TimeMirror.Core.Enums;
 using TimeMirror.Core.Interfaces.Repositories;
 using TimeMirror.Core.Interfaces.Services;
 using TimeMirror.Core.Models;
@@ -18,8 +20,7 @@ namespace TimeMirror.Core.Services
         }
 
         // US #119 / #122
-        // Planned duration is optional. If given, it must be a sensible
-        // number of minutes (1 minute up to 24 hours).
+        // Planned duration is optional.
         private const int MaxPlannedMinutes = 1440;
 
         private static void ValidatePlannedMinutes(int? plannedMinutes)
@@ -34,6 +35,13 @@ namespace TimeMirror.Core.Services
             if (plannedMinutes > MaxPlannedMinutes)
                 throw new ArgumentException(
                     $"Planned duration cannot be more than {MaxPlannedMinutes} minutes (24 hours).");
+        }
+
+        // Issue #131 - Validate task priority.
+        private static void ValidatePriority(TaskPriority priority)
+        {
+            if (!Enum.IsDefined(typeof(TaskPriority), priority))
+                throw new ArgumentException("Invalid task priority.");
         }
 
         // Issue #47 - Vincent
@@ -60,7 +68,10 @@ namespace TimeMirror.Core.Services
 
             if (userId <= 0)
                 throw new ArgumentException("User ID is required.");
+
             ValidatePlannedMinutes(task.PlannedMinutes);
+            ValidatePriority(task.Priority);
+
             task.Title = task.Title.Trim();
 
             return _repository.AddTask(agendaId, task, userId);
@@ -86,6 +97,7 @@ namespace TimeMirror.Core.Services
                 throw new ArgumentException("Task must have a due date.");
 
             ValidatePlannedMinutes(task.PlannedMinutes);
+            ValidatePriority(task.Priority);
 
             var existing = await _repository.GetByIdAsync(task.TaskID);
 
