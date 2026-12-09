@@ -9,3 +9,9 @@
 TestBed/Publish/
 TestBed/PublishSelfContained/
 .env
+# Generated deployment artifacts
+/[Tt]est[Bb]ed/
+/[Rr]elease/
+
+# Temporary project exports
+/KanbanAudit*.json
