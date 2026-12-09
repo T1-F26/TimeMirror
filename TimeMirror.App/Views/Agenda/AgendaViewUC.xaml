@@ -81,11 +81,21 @@
 
                 </StackPanel>
 
-                <Button Grid.Column="1"
-                        Content="+ New Task"
-                        Command="{Binding NavigateNewTaskCommand}"
-                        Style="{StaticResource NavigationButton}"
-                        VerticalAlignment="Top"/>
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Top">
+
+                    <!-- Export (US #143): exports the ENTIRE agenda, not just the current view -->
+                    <Button Content="Export All Tasks (CSV)"
+                            Command="{Binding ExportAgendaCommand}"
+                            ToolTip="Exports every task in your agenda to a CSV file, regardless of the Day / Week / Month / Year view."
+                            Style="{StaticResource NavigationButton}"/>
+
+                    <Button Content="+ New Task"
+                            Command="{Binding NavigateNewTaskCommand}"
+                            Style="{StaticResource NavigationButton}"/>
+
+                </StackPanel>
 
             </Grid>
 

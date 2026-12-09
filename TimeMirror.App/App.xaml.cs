@@ -54,6 +54,10 @@ public partial class App : Application
         services.AddSingleton<IDashboardService, DashboardService>();
         services.AddSingleton<IPermissionService, PermissionService>();
         services.AddSingleton<IComparisonService, ComparisonService>();
+
+        // Agenda export (US #143)
+        services.AddSingleton<IAgendaExportService, CsvAgendaExportService>();
+        services.AddSingleton<IExportDialogService, WpfExportDialogService>();
         // Navigation
         services.AddSingleton<INavigationService, NavigationService>();
 
