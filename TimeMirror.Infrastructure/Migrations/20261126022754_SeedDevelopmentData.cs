@@ -10,6 +10,24 @@ namespace TimeMirror.Infrastructure.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.Sql(@"
+                IF NOT EXISTS (
+                    SELECT 1 FROM dbo.Users
+                    WHERE Email = 'test@timemirror.local'
+                )
+                BEGIN
+                    INSERT INTO dbo.Users (Name, Email)
+                    VALUES ('Test User', 'test@timemirror.local');
+                END;
+
+                INSERT INTO dbo.Agendas (UserID, Description)
+                SELECT u.UserID, 'My Test Agenda'
+                FROM dbo.Users u
+                WHERE u.Email = 'test@timemirror.local'
+                AND NOT EXISTS (
+                    SELECT 1 FROM dbo.Agendas a
+                    WHERE a.UserID = u.UserID
+                );
+
                 DECLARE @UserID INT;
                 DECLARE @AgendaID INT;
                 DECLARE @Now DATETIME2 = SYSDATETIME();
@@ -173,3 +191,4 @@ namespace TimeMirror.Infrastructure.Migrations
         }
     }
 }
+

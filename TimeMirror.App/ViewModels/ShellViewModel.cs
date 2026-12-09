@@ -20,6 +20,8 @@ public class ShellViewModel : ViewModelBase
 
     // #127 - Vincent: sidebar button for Planned vs Actual
     public ICommand NavigateComparisonCommand { get; }
+    // #155: sidebar button for Time Analytics
+    public ICommand NavigateAnalyticsCommand { get; }
 
     public ShellViewModel(INavigationService navigation)
     {
@@ -46,5 +48,8 @@ public class ShellViewModel : ViewModelBase
 
         NavigateComparisonCommand = new RelayCommand(
     () => _navigation.NavigateTo<ComparisonViewModel>());
+
+        NavigateAnalyticsCommand = new RelayCommand(
+    () => _navigation.NavigateTo<AnalyticsViewModel>());
     }
 }
