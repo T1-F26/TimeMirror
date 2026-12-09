@@ -80,12 +80,19 @@
                                Margin="0,5,0,0"/>
 
                 </StackPanel>
+				<StackPanel Grid.Column="1"
+							Orientation="Horizontal"
+							VerticalAlignment="Top">
 
-                <Button Grid.Column="1"
-                        Content="+ New Task"
-                        Command="{Binding NavigateNewTaskCommand}"
-                        Style="{StaticResource NavigationButton}"
-                        VerticalAlignment="Top"/>
+					<Button Content="Export Agenda"
+							Command="{Binding ExportAgendaCommand}"
+							Style="{StaticResource NavigationButton}"/>
+
+					<Button Content="+ New Task"
+							Command="{Binding NavigateNewTaskCommand}"
+							Style="{StaticResource NavigationButton}"/>
+
+				</StackPanel>
 
             </Grid>
 

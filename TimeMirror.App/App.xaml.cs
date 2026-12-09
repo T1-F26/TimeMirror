@@ -54,6 +54,9 @@ public partial class App : Application
         services.AddSingleton<IDashboardService, DashboardService>();
         services.AddSingleton<IPermissionService, PermissionService>();
         services.AddSingleton<IComparisonService, ComparisonService>();
+        services.AddSingleton<IAgendaExportService, CsvAgendaExportService>();
+
+
         // Navigation
         services.AddSingleton<INavigationService, NavigationService>();
 
