@@ -1,0 +1,137 @@
+﻿<UserControl x:Class="TimeMirror.App.Views.Analytics.AnalyticsViewUC"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:TimeMirror.App.Converters"
+             Loaded="UserControl_Loaded">
+
+    <!-- View Time Usage Analytics (#155)
+         DataContext: AnalyticsViewModel (#154)
+         Binds to: StartDate, EndDate, ApplyFilterCommand, Summary
+                   (TotalSeconds, TaskRelatedSeconds, GeneralActivitySeconds,
+                   ApplicationBreakdown, TaskBreakdown), HasActivity,
+                   IsLoading, ErrorMessage -->
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+        <conv:SecondsToDurationConverter x:Key="SecondsToDuration"/>
+    </UserControl.Resources>
+
+    <StackPanel MaxWidth="750" HorizontalAlignment="Left">
+
+        <TextBlock Text="Time Analytics"
+                   FontSize="26"
+                   Margin="0,0,0,5"/>
+
+        <TextBlock Text="See how your recorded time is spent across applications and tasks."
+                   Foreground="Gray"
+                   Margin="0,0,0,15"/>
+
+        <!-- Date range filter -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+            <TextBlock Text="From" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <DatePicker SelectedDate="{Binding StartDate, Mode=TwoWay}" Width="140"/>
+            <TextBlock Text="To" VerticalAlignment="Center" Margin="16,0,8,0"/>
+            <DatePicker SelectedDate="{Binding EndDate, Mode=TwoWay}" Width="140"/>
+            <Button Content="Apply"
+                    Command="{Binding ApplyFilterCommand}"
+                    Padding="16,4"
+                    Margin="16,0,0,0"/>
+        </StackPanel>
+
+        <!-- Loading / error -->
+        <TextBlock Text="Loading analytics..."
+                   Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}"
+                   Margin="0,0,0,10"/>
+        <TextBlock Text="{Binding ErrorMessage}"
+                   Foreground="Firebrick"
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,10"/>
+
+        <!-- Empty state: only when loaded, no error and nothing recorded -->
+        <TextBlock Text="No activity recorded for this date range."
+                   Foreground="Gray"
+                   Margin="0,0,0,10">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding HasActivity}" Value="False"/>
+                                <Condition Binding="{Binding IsLoading}" Value="False"/>
+                                <Condition Binding="{Binding ErrorMessage}" Value=""/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </MultiDataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+
+        <!-- Totals -->
+        <StackPanel Margin="0,0,0,15">
+            <TextBlock Text="Total recorded time" Foreground="Gray"/>
+            <TextBlock FontSize="18"
+                       Text="{Binding Summary.TotalSeconds, Converter={StaticResource SecondsToDuration}, FallbackValue='—'}"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <StackPanel Margin="0,0,40,0">
+                    <TextBlock Text="Task-related" Foreground="Gray"/>
+                    <TextBlock FontSize="16"
+                               Text="{Binding Summary.TaskRelatedSeconds, Converter={StaticResource SecondsToDuration}, FallbackValue='—'}"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="General activity" Foreground="Gray"/>
+                    <TextBlock FontSize="16"
+                               Text="{Binding Summary.GeneralActivitySeconds, Converter={StaticResource SecondsToDuration}, FallbackValue='—'}"/>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Breakdowns -->
+        <TabControl>
+            <TabItem Header="By application">
+                <DataGrid ItemsSource="{Binding Summary.ApplicationBreakdown}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          HeadersVisibility="Column"
+                          MaxHeight="350">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Application"
+                                            Binding="{Binding ApplicationName}"
+                                            Width="*"/>
+                        <DataGridTextColumn Header="Time"
+                                            Binding="{Binding DurationSeconds, Converter={StaticResource SecondsToDuration}}"
+                                            Width="150"/>
+                        <DataGridTextColumn Header="Share"
+                                            Binding="{Binding Percentage, StringFormat='{}{0:0.#}%'}"
+                                            Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <TabItem Header="By task">
+                <DataGrid ItemsSource="{Binding Summary.TaskBreakdown}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          HeadersVisibility="Column"
+                          MaxHeight="350">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Task"
+                                            Binding="{Binding TaskTitle}"
+                                            Width="*"/>
+                        <DataGridTextColumn Header="Time"
+                                            Binding="{Binding DurationSeconds, Converter={StaticResource SecondsToDuration}}"
+                                            Width="150"/>
+                        <DataGridTextColumn Header="Share"
+                                            Binding="{Binding Percentage, StringFormat='{}{0:0.#}%'}"
+                                            Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+
+    </StackPanel>
+</UserControl>
